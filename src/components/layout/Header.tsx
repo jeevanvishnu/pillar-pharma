@@ -50,8 +50,8 @@ const ARROW_RIGHT_ICON = (
 )
 
 /**
- * Top navigation bar with left-aligned brand logo and right-aligned
- * frosted navigation container plus primary CTA button.
+ * Top navigation bar with left-aligned brand logo, centered frosted
+ * navigation pill (Home, About, Service, Product, Contact), and right-aligned CTA.
  */
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -69,53 +69,54 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/90 shadow-sm shadow-slate-900/5 backdrop-blur-md'
-          : 'bg-transparent'
+      className={`fixed inset-x-0 top-0 z-50 border-b border-slate-200/75 bg-white/95 backdrop-blur-md transition-all duration-300 ${
+        isScrolled ? 'shadow-sm shadow-slate-900/5' : ''
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-10">
-        <Logo />
+      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 sm:px-8 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-10">
+        {/* Left: Brand Logo */}
+        <div className="justify-self-start">
+          <Logo />
+        </div>
 
-        {/* Desktop frosted nav pill + dark CTA button */}
-        <div className="hidden items-center gap-3 md:flex">
-          <nav
-            aria-label="Primary navigation"
-            className="rounded-md border border-white/40 bg-slate-900/6 px-5 py-2 backdrop-blur-md"
-          >
-            <ul className="flex items-center gap-6 lg:gap-7">
-              {PRIMARY_NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="text-xs font-medium text-[#1c2024]/85 transition-colors duration-200 hover:text-pharma-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1c2024] lg:text-[13px]"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        {/* Center: Clean Centered Navigation Links */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden justify-self-center md:block"
+        >
+          <ul className="flex items-center gap-1 lg:gap-1.5">
+            {PRIMARY_NAV_ITEMS.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className="inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1c2024]/85 transition-all duration-200 hover:bg-[#EFF6FF] hover:text-[#03256C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03256C] lg:px-4 lg:text-[13px]"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-          <a href="#contact">
+        {/* Right: Primary CTA (Desktop) & Menu Toggle (Mobile) */}
+        <div className="flex items-center justify-self-end">
+          <a href="#contact" className="hidden md:inline-flex">
             <Button variant="primary" size="md">
-              Partner With Us
+              Connect Us
               {ARROW_RIGHT_ICON}
             </Button>
           </a>
-        </div>
 
-        {/* Mobile menu toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          aria-expanded={mobileMenuOpen}
-          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex size-10 cursor-pointer items-center justify-center rounded-md text-[#1c2024] transition-colors hover:bg-black/5 md:hidden"
-        >
-          {mobileMenuOpen ? CLOSE_ICON : MENU_ICON}
-        </button>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="inline-flex size-10 cursor-pointer items-center justify-center rounded-md text-[#1c2024] transition-colors hover:bg-black/5 md:hidden"
+          >
+            {mobileMenuOpen ? CLOSE_ICON : MENU_ICON}
+          </button>
+        </div>
       </div>
 
       {/* Mobile navigation drawer */}
@@ -143,7 +144,7 @@ export function Header() {
                 className="block"
               >
                 <Button variant="primary" size="md" className="w-full">
-                  Partner With Us
+                  Connect Us
                   {ARROW_RIGHT_ICON}
                 </Button>
               </a>

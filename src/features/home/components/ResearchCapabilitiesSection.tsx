@@ -3,10 +3,10 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { Button } from '../../../components/ui/Button'
-import sterileRdImg from '../../../assets/capability-sterile-rd.jpg'
-import analyticalImg from '../../../assets/capability-analytical.jpg'
-import solidCapsuleImg from '../../../assets/capability-solid-capsule.jpg'
-import stabilityImg from '../../../assets/capability-stability.jpg'
+import sterileRdImg from '../../../assets/capability-sterile-rd.webp'
+import analyticalImg from '../../../assets/capability-analytical.webp'
+import solidCapsuleImg from '../../../assets/capability-solid-capsule.webp'
+import stabilityImg from '../../../assets/capability-stability.webp'
 
 gsap.registerPlugin(ScrollTrigger)
 

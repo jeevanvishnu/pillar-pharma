@@ -1,7 +1,10 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import heroBanner from '../../../assets/hero-banner.webp'
+import heroSlide1 from '../../../assets/hero-slide-1.webp'
+import heroSlide2 from '../../../assets/hero-slide-2.webp'
+import heroSlide3 from '../../../assets/hero-slide-3.webp'
 import { AnimatedCounter } from '../../../components/ui/AnimatedCounter'
 import { Button } from '../../../components/ui/Button'
 import { RollingLinkButton } from '../../../components/ui/RollingLinkButton'
@@ -11,6 +14,9 @@ interface TrustMetric {
   readonly suffix: string
   readonly label: string
 }
+
+const HERO_SLIDES: readonly string[] = [heroSlide1, heroSlide2, heroSlide3] as const
+const SLIDE_INTERVAL_MS = 5000
 
 const TRUST_METRICS: readonly TrustMetric[] = [
   { target: 30, suffix: '+', label: 'Markets worldwide' },
@@ -35,11 +41,24 @@ const ARROW_RIGHT_ICON = (
 )
 
 /**
- * Full-bleed pharmaceutical hero section featuring left-aligned editorial
- * typography, dual action buttons, and clinical reach metrics.
+ * Full-bleed pharmaceutical hero section featuring an auto-cycling
+ * motion background slideshow, left-aligned editorial typography,
+ * dual action buttons, and clinical reach metrics.
  */
 export function HeroSection() {
   const containerRef = useRef<HTMLElement>(null)
+  const prefersReducedMotion = Boolean(useReducedMotion())
+  const [activeSlide, setActiveSlide] = useState(0)
+
+  useEffect(() => {
+    if (prefersReducedMotion) return
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length)
+    }, SLIDE_INTERVAL_MS)
+
+    return () => window.clearInterval(timer)
+  }, [prefersReducedMotion])
 
   useGSAP(
     () => {
@@ -65,15 +84,25 @@ export function HeroSection() {
       ref={containerRef}
       className="relative flex min-h-svh w-full items-center overflow-hidden bg-white pt-16"
     >
-      {/* Full-bleed hero background image anchored to top-right so headroom stays clear of the navbar */}
-      <img
-        src={heroBanner}
-        alt=""
-        aria-hidden="true"
-        fetchPriority="high"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[80%_top] sm:object-top-right"
-      />
+      {/* Full-bleed auto-cycling hero background images anchored to top-right */}
+      <AnimatePresence mode="sync">
+        <motion.img
+          key={HERO_SLIDES[activeSlide]}
+          src={HERO_SLIDES[activeSlide]}
+          alt=""
+          aria-hidden="true"
+          fetchPriority={activeSlide === 0 ? 'high' : 'auto'}
+          decoding="async"
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+          transition={{
+            opacity: { duration: 1.1, ease: [0.22, 1, 0.36, 1] },
+            scale: { duration: 5.5, ease: 'easeOut' },
+          }}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[80%_top] sm:object-top-right"
+        />
+      </AnimatePresence>
 
       {/* Directional readability scrim preserving right-side laboratory imagery */}
       <div
