@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import heroBanner from '../../../assets/hero-banner.png'
+import heroBanner from '../../../assets/hero-banner.webp'
 import { AnimatedCounter } from '../../../components/ui/AnimatedCounter'
 import { Button } from '../../../components/ui/Button'
 import { RollingLinkButton } from '../../../components/ui/RollingLinkButton'
@@ -70,6 +70,8 @@ export function HeroSection() {
         src={heroBanner}
         alt=""
         aria-hidden="true"
+        fetchPriority="high"
+        decoding="async"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[80%_top] sm:object-top-right"
       />
 

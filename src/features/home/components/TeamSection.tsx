@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import teamDoctorImage from '../../../assets/team-doctor.jpg'
+import teamDoctorImage from '../../../assets/team-doctor.webp'
 
 interface TeamMember {
   readonly name: string

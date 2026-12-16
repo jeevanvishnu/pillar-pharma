@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import servicesBg from '../../../assets/services-bg.jpg'
+import servicesBg from '../../../assets/services-bg.webp'
 
 gsap.registerPlugin(ScrollTrigger)
 
