@@ -1,5 +1,6 @@
 interface LogoProps {
   className?: string
+  variant?: 'light' | 'dark'
 }
 
 const LOGO_MARK = (
@@ -31,22 +32,30 @@ const LOGO_MARK = (
 )
 
 /**
- * Brand emblem and stacked two-line wordmark for Philler Pharmaceutical.
+ * Brand emblem and stacked two-line wordmark for Pillar Pharma.
  */
-export function Logo({ className = '' }: LogoProps) {
+export function Logo({ className = '', variant = 'light' }: LogoProps) {
+  const isDark = variant === 'dark'
+
   return (
     <a
       href="#home"
-      aria-label="Philler Pharmaceutical Home"
-      className={`inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1c2024] ${className}`.trim()}
+      aria-label="Pillar Pharma Home"
+      className={`inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 ${isDark ? 'focus-visible:outline-white' : 'focus-visible:outline-[#1c2024]'} ${className}`.trim()}
     >
-      {LOGO_MARK}
+      <span className={isDark ? 'text-[#60A5FA]' : 'text-pharma-blue'}>
+        {LOGO_MARK}
+      </span>
       <span className="flex flex-col leading-none">
-        <span className="font-display text-base font-semibold tracking-tight text-[#1c2024]">
-          Philler
+        <span
+          className={`font-display text-base font-semibold tracking-tight ${isDark ? 'text-white' : 'text-[#1c2024]'}`}
+        >
+          Pillar
         </span>
-        <span className="mt-0.5 text-[10px] font-medium tracking-wide text-slate-500">
-          Pharmaceutical
+        <span
+          className={`mt-0.5 text-[10px] font-medium tracking-wide ${isDark ? 'text-slate-400' : 'text-slate-500'}`}
+        >
+          Pharma
         </span>
       </span>
     </a>

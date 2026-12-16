@@ -124,10 +124,10 @@ export function IntroCurtain() {
 
           <div className="curtain-wordmark flex flex-col leading-none">
             <span className="font-display text-xl font-semibold tracking-tight text-[#1c2024]">
-              Philler
+              Pillar
             </span>
             <span className="mt-1 text-[11px] font-semibold tracking-widest text-[#03256C] uppercase">
-              Pharmaceutical
+              Pharma
             </span>
           </div>
         </div>

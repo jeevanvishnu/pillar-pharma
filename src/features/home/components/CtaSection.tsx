@@ -1,4 +1,5 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
+import type { FormEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -6,124 +7,41 @@ import { Button } from '../../../components/ui/Button'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const ARROW_RIGHT_ICON = (
+const PARTNER_BENEFITS: readonly string[] = [
+  'WHO-GMP certified sterile manufacturing and analytical quality control.',
+  'Dedicated regulatory dossier, stability data, and COA documentation support.',
+  'Reliable global cold-chain supply for hospitals across 30+ countries.',
+] as const
+
+const CHECK_CIRCLE_ICON = (
   <svg
-    width="14"
-    height="14"
+    width="18"
+    height="18"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2.2"
+    strokeWidth="1.9"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
+    className="mt-0.5 shrink-0 text-[#1D7AFC]"
   >
-    <path d="M5 12h14M13 5l7 7-7 7" />
-  </svg>
-)
-
-const MACRO_GLASS_BACKDROP = (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 1200 620"
-    preserveAspectRatio="xMidYMid slice"
-    className="pointer-events-none absolute inset-0 h-full w-full"
-  >
-    <defs>
-      <radialGradient id="cta-sphere-clear" cx="35%" cy="30%" r="70%">
-        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
-        <stop offset="60%" stopColor="#EBF4FF" stopOpacity="0.65" />
-        <stop offset="100%" stopColor="#60A5FA" stopOpacity="0.4" />
-      </radialGradient>
-      <radialGradient id="cta-sphere-blue" cx="35%" cy="30%" r="70%">
-        <stop offset="0%" stopColor="#DBEAFE" stopOpacity="0.9" />
-        <stop offset="55%" stopColor="#60A5FA" stopOpacity="0.55" />
-        <stop offset="100%" stopColor="#1D7AFC" stopOpacity="0.45" />
-      </radialGradient>
-      <linearGradient id="cta-capsule-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
-        <stop offset="50%" stopColor="#93C5FD" stopOpacity="0.5" />
-        <stop offset="100%" stopColor="#1D7AFC" stopOpacity="0.65" />
-      </linearGradient>
-    </defs>
-
-    {/* Large foreground/corner glass spheres */}
-    <circle
-      cx="145"
-      cy="510"
-      r="138"
-      fill="url(#cta-sphere-clear)"
-      stroke="#93C5FD"
-      strokeOpacity="0.55"
-      strokeWidth="2"
-    />
-    <path
-      d="M58 430 A105 105 0 0 1 182 396"
-      stroke="#FFFFFF"
-      strokeOpacity="0.85"
-      strokeWidth="4"
-      strokeLinecap="round"
-    />
-
-    <circle
-      cx="1095"
-      cy="92"
-      r="128"
-      fill="url(#cta-sphere-clear)"
-      stroke="#93C5FD"
-      strokeOpacity="0.5"
-      strokeWidth="2"
-    />
-    <circle cx="1110" cy="76" r="28" fill="url(#cta-sphere-blue)" />
-
-    {/* Floating micro-spheres & molecular bubbles */}
-    <circle cx="112" cy="148" r="46" fill="url(#cta-sphere-clear)" stroke="#BFDBFE" strokeWidth="1.5" />
-    <circle cx="284" cy="112" r="24" fill="url(#cta-sphere-blue)" />
-    <circle cx="348" cy="48" r="42" fill="url(#cta-sphere-clear)" stroke="#93C5FD" strokeWidth="1.5" />
-    <circle cx="842" cy="84" r="28" fill="url(#cta-sphere-blue)" />
-    <circle cx="792" cy="472" r="48" fill="url(#cta-sphere-blue)" stroke="#93C5FD" strokeWidth="1.5" />
-    <circle cx="1090" cy="446" r="44" fill="url(#cta-sphere-clear)" stroke="#93C5FD" strokeWidth="1.5" />
-    <circle cx="988" cy="542" r="64" fill="url(#cta-sphere-clear)" stroke="#BFDBFE" strokeWidth="1.5" />
-    <circle cx="495" cy="545" r="24" fill="url(#cta-sphere-blue)" />
-    <circle cx="364" cy="560" r="16" fill="url(#cta-sphere-blue)" />
-
-    {/* Floating translucent glass capsules */}
-    <g transform="translate(730 120) rotate(-32)">
-      <rect
-        x="0"
-        y="0"
-        width="68"
-        height="28"
-        rx="14"
-        fill="url(#cta-capsule-grad)"
-        stroke="#93C5FD"
-        strokeWidth="1.5"
-      />
-      <rect x="34" y="4" width="28" height="20" rx="10" fill="#1D7AFC" fillOpacity="0.35" />
-    </g>
-
-    <g transform="translate(115 470) rotate(36)">
-      <rect
-        x="0"
-        y="0"
-        width="74"
-        height="30"
-        rx="15"
-        fill="url(#cta-capsule-grad)"
-        stroke="#93C5FD"
-        strokeWidth="1.5"
-      />
-      <rect x="6" y="5" width="30" height="20" rx="10" fill="#03256C" fillOpacity="0.28" />
-    </g>
+    <circle cx="12" cy="12" r="9.5" />
+    <path d="m8.5 12.2 2.3 2.3 4.7-4.8" />
   </svg>
 )
 
 /**
- * Framed Call-to-Action section featuring a bright microscopic blue-glass
- * backdrop and a centered frosted glassmorphic action card.
+ * Overlapping Call-to-Action card with clinical partnership highlights
+ * and an inquiry form straddling the light-to-dark footer transition.
  */
 export function CtaSection() {
   const containerRef = useRef<HTMLElement>(null)
+  const [fullName, setFullName] = useState('')
+  const [company, setCompany] = useState('')
+  const [email, setEmail] = useState('')
+  const [inquiry, setInquiry] = useState('')
+  const [submitted, setSubmitted] = useState(false)
 
   useGSAP(
     () => {
@@ -131,15 +49,15 @@ export function CtaSection() {
         return
       }
 
-      gsap.from('.cta-glass-card', {
-        y: 24,
+      gsap.from('.cta-overlap-card', {
+        y: 28,
         opacity: 0,
         duration: 0.75,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: containerRef.current,
-          start: 'top 78%',
+          start: 'top 80%',
           once: true,
         },
       })
@@ -147,48 +65,177 @@ export function CtaSection() {
     { scope: containerRef }
   )
 
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!fullName.trim() || !email.trim()) return
+    setSubmitted(true)
+    setFullName('')
+    setCompany('')
+    setEmail('')
+    setInquiry('')
+  }
+
   return (
     <section
       id="contact"
       ref={containerRef}
-      className="relative z-10 bg-[#0B1F3A] p-4 sm:p-8 lg:p-10"
+      className="relative z-20 bg-white pt-14 sm:pt-20"
     >
-      <div className="relative mx-auto flex min-h-[440px] max-w-[1440px] items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br from-[#F8FBFF] via-[#EFF6FF] to-[#E2EEFF] px-5 py-16 sm:min-h-[500px] sm:px-10 lg:px-14">
-        {MACRO_GLASS_BACKDROP}
+      {/* Bottom half dark backdrop so the card overlaps seamlessly into the Footer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[#0B1F3A]"
+      />
 
-        {/* Centered Frosted Glass Card */}
-        <div className="cta-glass-card relative z-10 w-full max-w-5xl rounded-xl border border-white/70 bg-[#DCE8F8]/78 p-7 shadow-xl shadow-[#03256C]/10 backdrop-blur-md sm:p-10 lg:p-12">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
-              <h2 className="font-display text-2xl font-semibold leading-[1.15] tracking-[-0.025em] text-[#1c2024] sm:text-3xl lg:text-[2.25rem]">
-                Advancing sterile care starts with a partnership.
-              </h2>
-            </div>
+      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
+        <div
+          className="cta-overlap-card relative overflow-hidden rounded-2xl border border-slate-200/80 shadow-2xl shadow-[#03256C]/15"
+          style={{
+            background:
+              'linear-gradient(110deg, #FFFFFF 0%, #F8FBFF 46%, #E3EEFF 74%, #60A5FA 100%)',
+          }}
+        >
+          {/* Subtle dotted pattern over the right blue gradient */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-35"
+            style={{
+              backgroundImage:
+                'radial-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 1px)',
+              backgroundSize: '18px 18px',
+            }}
+          />
 
+          <div className="relative z-10 grid grid-cols-1 items-center gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
+            {/* Left Copy & Checklist */}
             <div className="lg:col-span-6">
-              <p className="text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Discover how Philler Pharmaceutical&apos;s research, WHO-GMP
-                facilities, and global supply teams work together to shape the
-                future of patient care.
+              <p className="text-xs font-semibold tracking-[0.16em] text-[#1D7AFC] uppercase">
+                Partner With Us
               </p>
 
-              <div aria-hidden="true" className="mt-5 flex items-center">
-                <span className="h-[2px] w-7 bg-[#03256C]" />
-                <span className="h-px flex-1 bg-[#03256C]/20" />
-              </div>
+              <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.12] tracking-[-0.025em] text-[#1c2024] sm:text-4xl lg:text-[2.6rem]">
+                Advancing sterile care starts with a partnership.
+              </h2>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <a href="#about">
-                  <Button variant="primary" size="md">
-                    Explore Our Company
-                    {ARROW_RIGHT_ICON}
+              <ul className="mt-8 space-y-4">
+                {PARTNER_BENEFITS.map((benefit) => (
+                  <li
+                    key={benefit}
+                    className="flex items-start gap-3 text-sm leading-relaxed text-slate-600"
+                  >
+                    {CHECK_CIRCLE_ICON}
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Right Elevated Form Card */}
+            <div className="lg:col-span-6">
+              <div className="rounded-xl border border-white/90 bg-white p-6 shadow-xl shadow-[#03256C]/12 sm:p-8">
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="cta-full-name"
+                        className="block text-xs font-medium text-[#1c2024]"
+                      >
+                        Full Name
+                      </label>
+                      <input
+                        id="cta-full-name"
+                        type="text"
+                        required
+                        value={fullName}
+                        onChange={(e) => {
+                          setFullName(e.target.value)
+                          if (submitted) setSubmitted(false)
+                        }}
+                        placeholder="Enter your name"
+                        className="mt-1.5 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-[#1c2024] placeholder:text-slate-400 transition-colors focus:border-[#03256C] focus:outline-none sm:text-sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="cta-company"
+                        className="block text-xs font-medium text-[#1c2024]"
+                      >
+                        Company (optional)
+                      </label>
+                      <input
+                        id="cta-company"
+                        type="text"
+                        value={company}
+                        onChange={(e) => {
+                          setCompany(e.target.value)
+                          if (submitted) setSubmitted(false)
+                        }}
+                        placeholder="Enter company name"
+                        className="mt-1.5 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-[#1c2024] placeholder:text-slate-400 transition-colors focus:border-[#03256C] focus:outline-none sm:text-sm"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="cta-email"
+                      className="block text-xs font-medium text-[#1c2024]"
+                    >
+                      Email
+                    </label>
+                    <input
+                      id="cta-email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value)
+                        if (submitted) setSubmitted(false)
+                      }}
+                      placeholder="Enter your email"
+                      className="mt-1.5 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-[#1c2024] placeholder:text-slate-400 transition-colors focus:border-[#03256C] focus:outline-none sm:text-sm"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="cta-inquiry"
+                      className="block text-xs font-medium text-[#1c2024]"
+                    >
+                      Describe Your Inquiry
+                    </label>
+                    <textarea
+                      id="cta-inquiry"
+                      rows={4}
+                      value={inquiry}
+                      onChange={(e) => {
+                        setInquiry(e.target.value)
+                        if (submitted) setSubmitted(false)
+                      }}
+                      placeholder="How can we help you?"
+                      className="mt-1.5 w-full resize-none rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-[#1c2024] placeholder:text-slate-400 transition-colors focus:border-[#03256C] focus:outline-none sm:text-sm"
+                    />
+                  </div>
+
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="lg"
+                    className="w-full rounded-full"
+                  >
+                    {submitted ? 'Inquiry Received' : 'Contact Us'}
                   </Button>
-                </a>
-                <a href="#footer-subscribe">
-                  <Button variant="secondary" size="md">
-                    Partner With Us
-                  </Button>
-                </a>
+
+                  {submitted && (
+                    <p
+                      role="status"
+                      className="text-center text-xs font-medium text-[#03256C]"
+                    >
+                      Thank you — our clinical partnerships team will reach out shortly.
+                    </p>
+                  )}
+                </form>
               </div>
             </div>
           </div>

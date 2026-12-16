@@ -1,6 +1,6 @@
-# AGENT.md — React Engineering & Architecture Guide (`philler-pharma`)
+# AGENT.md — React Engineering & Architecture Guide (`pillar-pharma`)
 
-This document is the single source of truth for building, structuring, and reviewing React code in `philler-pharma`. Follow these standards for every component, page, hook, and refactor.
+This document is the single source of truth for building, structuring, and reviewing React code in `pillar-pharma`. Follow these standards for every component, page, hook, and refactor.
 
 ---
 
@@ -241,7 +241,7 @@ Derived from `.agents/skills/vercel-react-best-practices/SKILL.md`, prioritized 
 
     return (
       <section ref={containerRef}>
-        <h1 className="hero-title">Philler Pharma</h1>
+        <h1 className="hero-title">Pillar Pharma</h1>
       </section>
     )
   }

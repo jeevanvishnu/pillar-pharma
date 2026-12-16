@@ -140,7 +140,7 @@ function PillarCard({ pillar }: PillarCardProps) {
 }
 
 /**
- * Animated horizontal DNA double-helix section showcasing Philler
+ * Animated horizontal DNA double-helix section showcasing Pillar
  * Pharmaceutical's four clinical pillars.
  */
 export function PillarsDnaSection() {
@@ -282,7 +282,7 @@ export function PillarsDnaSection() {
             from molecule to medicine.
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-500 sm:text-[15px]">
-            Every Philler Pharmaceutical formulation is built on four clinical
+            Every Pillar Pharma formulation is built on four clinical
             pillars—combining validated analytical science, GMP compliance, and
             patient-first safety.
           </p>

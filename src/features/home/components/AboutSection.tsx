@@ -8,7 +8,7 @@ import { RollingLinkButton } from '../../../components/ui/RollingLinkButton'
 gsap.registerPlugin(ScrollTrigger)
 
 const ABOUT_SENTENCES: readonly string[] = [
-  'At Philler Pharmaceutical, we combine clinical expertise with precision sterile manufacturing to deliver safe, reliable medicines.',
+  'At Pillar Pharma, we combine clinical expertise with precision sterile manufacturing to deliver safe, reliable medicines.',
   'Our WHO-GMP certified laboratories uphold strict analytical quality control at every stage from formulation development to final release.',
   'Guided by integrity and scientific rigor, we partner with hospitals and healthcare providers across 30+ countries to improve patient outcomes.',
 ] as const
@@ -86,7 +86,7 @@ export function AboutSection() {
           <div className="overflow-hidden rounded-2xl bg-pharma-ice shadow-xs">
             <img
               src={aboutUsImage}
-              alt="Philler Pharmaceutical sterile laboratory with glass vials and researcher inspecting a formulation sample"
+              alt="Pillar Pharma sterile laboratory with glass vials and researcher inspecting a formulation sample"
               className="aspect-square w-full object-cover object-center"
               loading="lazy"
             />

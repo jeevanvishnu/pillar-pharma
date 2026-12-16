@@ -438,7 +438,7 @@ export function GlobalPresenceSection() {
           <div className="relative mx-auto h-[320px] w-full sm:h-[400px] lg:h-full">
             <canvas
               ref={canvasRef}
-              aria-label="Animated 3D dotted globe showing Philler Pharmaceutical global supply network"
+              aria-label="Animated 3D dotted globe showing Pillar Pharma global supply network"
               className="h-full w-full"
             />
             <div

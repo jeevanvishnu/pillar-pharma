@@ -1,6 +1,3 @@
-import { useState } from 'react'
-import type { FormEvent } from 'react'
-import { Button } from '../ui/Button'
 import { Logo } from '../ui/Logo'
 
 interface FooterColumn {
@@ -10,124 +7,58 @@ interface FooterColumn {
 
 const FOOTER_COLUMNS: readonly FooterColumn[] = [
   {
-    heading: 'Company',
+    heading: 'Contact Us',
     links: [
-      { label: 'About Us', href: '#about' },
-      { label: 'Quality & GMP', href: '#service' },
-      { label: 'Global Presence', href: '#impact' },
-      { label: 'Contact', href: '#contact' },
-    ],
-  },
-  {
-    heading: 'Science',
-    links: [
-      { label: 'Formulation R&D', href: '#service' },
-      { label: 'Analytical Testing', href: '#service' },
-      { label: 'Therapeutic Areas', href: '#product' },
-      { label: 'Stability Studies', href: '#service' },
+      { label: 'info@pillarpharma.com', href: 'mailto:info@pillarpharma.com' },
+      { label: 'LinkedIn', href: '#contact' },
+      { label: 'Partner Inquiry', href: '#contact' },
     ],
   },
   {
     heading: 'Solutions',
     links: [
+      { label: 'About Us', href: '#about' },
       { label: 'Sterile Injectables', href: '#product' },
-      { label: 'Oral Solid Dosages', href: '#product' },
-      { label: 'Contract Manufacturing', href: '#service' },
-      { label: 'Cold-Chain Supply', href: '#service' },
+      { label: 'Quality & WHO-GMP', href: '#service' },
+      { label: 'Global Presence', href: '#impact' },
     ],
   },
   {
-    heading: 'Compliance',
+    heading: 'Resources',
     links: [
-      { label: 'WHO-GMP Standards', href: '#about' },
-      { label: 'Access to Medicine', href: '#impact' },
-      { label: 'Ethics & Safety', href: '#about' },
-    ],
-  },
-  {
-    heading: 'Social',
-    links: [
-      { label: 'LinkedIn', href: '#contact' },
-      { label: 'Facebook', href: '#contact' },
-      { label: 'Twitter / X', href: '#contact' },
-      { label: 'Instagram', href: '#contact' },
+      { label: 'Terms of Service', href: '#about' },
+      { label: 'Privacy Policy', href: '#about' },
+      { label: 'Compliance & Licensing', href: '#about' },
     ],
   },
 ] as const
 
-const ARROW_RIGHT_ICON = (
-  <svg
-    width="13"
-    height="13"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M5 12h14M13 5l7 7-7 7" />
-  </svg>
-)
-
 /**
- * Clean white pharmaceutical footer matching the 5-column directory
- * and left-aligned Partner With Us subscribe bar.
+ * Dark pharmaceutical footer paired below the overlapping CTA inquiry card.
  */
 export function Footer() {
-  const [email, setEmail] = useState('')
-  const [subscribed, setSubscribed] = useState(false)
-
-  const handleSubscribe = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (!email.trim()) return
-    setSubscribed(true)
-    setEmail('')
-  }
-
   return (
     <footer
       id="footer-subscribe"
-      className="relative z-10 border-t border-slate-200/80 bg-white text-[#1c2024]"
+      className="relative z-10 bg-[#0B1F3A] text-white"
     >
       <div className="mx-auto max-w-[1440px] px-5 pt-16 pb-10 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* Left Logo + Partner With Us Subscribe Bar */}
-          <div className="lg:col-span-4">
-            <Logo />
-
-            <form
-              onSubmit={handleSubscribe}
-              className="mt-7 flex max-w-[290px] items-center justify-between gap-2 rounded-md border border-slate-300 bg-white p-1.5 pl-3 transition-colors focus-within:border-[#03256C]"
-            >
-              <label htmlFor="footer-email" className="sr-only">
-                Partner email address
-              </label>
-              <input
-                id="footer-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value)
-                  if (subscribed) setSubscribed(false)
-                }}
-                placeholder={subscribed ? 'Subscribed!' : 'Partner With Us'}
-                className="min-w-0 flex-1 bg-transparent text-xs text-[#1c2024] placeholder:text-slate-600 focus:outline-none"
-              />
-              <Button type="submit" variant="primary" size="md">
-                {subscribed ? 'Joined' : 'Subscribe'}
-                {ARROW_RIGHT_ICON}
-              </Button>
-            </form>
+          {/* Left Logo + Brand Summary */}
+          <div className="lg:col-span-5">
+            <Logo variant="dark" />
+            <p className="mt-5 max-w-xs text-xs leading-relaxed text-slate-400 sm:text-sm">
+              Precision sterile formulations and WHO-GMP pharmaceutical
+              manufacturing — engineered so clinical teams stay focused on
+              patient care.
+            </p>
           </div>
 
-          {/* Right 5 Directory Columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:grid-cols-5 lg:col-span-8">
+          {/* Right Directory Columns */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.heading}>
-                <h3 className="font-display text-sm font-semibold text-[#1c2024]">
+                <h3 className="text-[11px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
                   {column.heading}
                 </h3>
                 <ul className="mt-4 space-y-2.5">
@@ -135,7 +66,7 @@ export function Footer() {
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        className="text-xs text-slate-500 transition-colors hover:text-[#03256C]"
+                        className="text-xs text-slate-200 transition-colors hover:text-[#60A5FA] sm:text-sm"
                       >
                         {link.label}
                       </a>
@@ -148,30 +79,26 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-slate-200/80 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>&copy; {new Date().getFullYear()} Philler Pharmaceutical.</p>
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
+          <p>
+            &copy; {new Date().getFullYear()} Pillar Pharma. All rights reserved.
+          </p>
 
           <div className="flex flex-wrap items-center gap-3">
-            <a href="#about" className="transition-colors hover:text-[#03256C]">
+            <a href="#about" className="transition-colors hover:text-white">
               Privacy
             </a>
-            <span aria-hidden="true" className="text-slate-300">
+            <span aria-hidden="true" className="text-white/20">
               |
             </span>
-            <a href="#about" className="transition-colors hover:text-[#03256C]">
+            <a href="#about" className="transition-colors hover:text-white">
               Terms
             </a>
-            <span aria-hidden="true" className="text-slate-300">
+            <span aria-hidden="true" className="text-white/20">
               |
             </span>
-            <a href="#about" className="transition-colors hover:text-[#03256C]">
-              Accessibility
-            </a>
-            <span aria-hidden="true" className="text-slate-300">
-              |
-            </span>
-            <a href="#about" className="transition-colors hover:text-[#03256C]">
-              Cookies
+            <a href="#about" className="transition-colors hover:text-white">
+              Compliance
             </a>
           </div>
         </div>
@@ -179,4 +106,3 @@ export function Footer() {
     </footer>
   )
 }
-
