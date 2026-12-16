@@ -1,4 +1,5 @@
 import { Suspense, lazy } from 'react'
+import { IntroCurtain } from '../components/common/IntroCurtain'
 
 const HomePage = lazy(() =>
   import('../pages/HomePage').then((module) => ({ default: module.HomePage }))
@@ -11,12 +12,15 @@ const PAGE_FALLBACK = (
 )
 
 /**
- * Root application shell with Suspense boundary for lazy-loaded pages.
+ * Root application shell with intro curtain and Suspense boundary.
  */
 export function App() {
   return (
-    <Suspense fallback={PAGE_FALLBACK}>
-      <HomePage />
-    </Suspense>
+    <>
+      <IntroCurtain />
+      <Suspense fallback={PAGE_FALLBACK}>
+        <HomePage />
+      </Suspense>
+    </>
   )
 }

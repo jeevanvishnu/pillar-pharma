@@ -9,6 +9,7 @@ import { PillarsDnaSection } from '../features/home/components/PillarsDnaSection
 import { ProductsSection } from '../features/home/components/ProductsSection'
 import { ResearchCapabilitiesSection } from '../features/home/components/ResearchCapabilitiesSection'
 import { ServicesSection } from '../features/home/components/ServicesSection'
+import { TeamSection } from '../features/home/components/TeamSection'
 
 /**
  * Primary home route composing all landing sections, CTA banner, and footer.
@@ -24,6 +25,7 @@ export function HomePage() {
       <ImpactSection />
       <ServicesSection />
       <ResearchCapabilitiesSection />
+      <TeamSection />
       <CtaSection />
       <Footer />
     </PageLayout>

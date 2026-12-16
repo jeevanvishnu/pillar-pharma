@@ -4,6 +4,7 @@ import { useGSAP } from '@gsap/react'
 import heroBanner from '../../../assets/hero-banner.png'
 import { AnimatedCounter } from '../../../components/ui/AnimatedCounter'
 import { Button } from '../../../components/ui/Button'
+import { RollingLinkButton } from '../../../components/ui/RollingLinkButton'
 
 interface TrustMetric {
   readonly target: number
@@ -101,11 +102,11 @@ export function HeroSection() {
                 {ARROW_RIGHT_ICON}
               </Button>
             </a>
-            <a href="#about">
-              <Button variant="secondary" size="lg">
-                Discover Our Company
-              </Button>
-            </a>
+            <RollingLinkButton
+              href="#about"
+              label="Discover Our Company"
+              size="lg"
+            />
           </div>
 
           {/* Clinical reach metrics */}

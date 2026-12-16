@@ -1,9 +1,13 @@
 import { useEffect } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
+
+gsap.registerPlugin(ScrollTrigger)
 
 /**
  * Initializes smooth scrolling via Lenis at the application layout level,
- * respecting the user's reduced-motion preference.
+ * syncing scroll updates with GSAP ScrollTrigger and respecting reduced motion.
  */
 export function useLenis() {
   useEffect(() => {
@@ -18,6 +22,8 @@ export function useLenis() {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     })
+
+    lenis.on('scroll', ScrollTrigger.update)
 
     let rafId = 0
 

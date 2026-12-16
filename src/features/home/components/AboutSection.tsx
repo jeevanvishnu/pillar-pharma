@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import aboutUsImage from '../../../assets/about-us.jpg'
-import { Button } from '../../../components/ui/Button'
+import { RollingLinkButton } from '../../../components/ui/RollingLinkButton'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -119,16 +119,12 @@ export function AboutSection() {
           </div>
 
           <div className="mt-8">
-            <a href="#service">
-              <Button
-                variant="secondary"
-                size="md"
-                className="border-slate-300 hover:border-[#03256C] hover:text-[#03256C]"
-              >
-                About Our Company
-                {ARROW_RIGHT_ICON}
-              </Button>
-            </a>
+            <RollingLinkButton
+              href="#service"
+              label="About Our Company"
+              icon={ARROW_RIGHT_ICON}
+              size="md"
+            />
           </div>
         </div>
       </div>

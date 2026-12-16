@@ -186,15 +186,15 @@ export function ServicesSection() {
       }
 
       gsap.from('.service-card', {
-        y: 26,
+        y: 14,
         opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: 'power3.out',
+        duration: 0.35,
+        stagger: 0.03,
+        ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: containerRef.current,
-          start: 'top 76%',
+          start: 'top 90%',
           once: true,
         },
       })

@@ -71,7 +71,7 @@ export function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'border-b border-slate-200/70 bg-white/85 shadow-xs backdrop-blur-md'
+          ? 'bg-white/90 shadow-sm shadow-slate-900/5 backdrop-blur-md'
           : 'bg-transparent'
       }`}
     >
