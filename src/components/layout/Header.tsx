@@ -89,7 +89,7 @@ export function Header() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-medium text-[#1c2024]/85 transition-all duration-200 hover:bg-[#EFF6FF] hover:text-[#03256C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03256C] lg:px-4 lg:text-[13px]"
+                  className="inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-medium text-[#1c2024]/85 transition-all duration-200 hover:bg-[#EFF6FF] hover:text-[#03256C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03256C] lg:px-4 lg:text-[15px]"
                 >
                   {item.label}
                 </a>
@@ -131,7 +131,7 @@ export function Header() {
                 <a
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#1c2024] transition-colors hover:bg-pharma-ice hover:text-pharma-blue"
+                  className="block rounded-md px-3 py-2.5 text-base font-medium text-[#1c2024] transition-colors hover:bg-pharma-ice hover:text-pharma-blue"
                 >
                   {item.label}
                 </a>
